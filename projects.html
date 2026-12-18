@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projelerim - Süreyya Taş</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(20, 10, 50, 0.85);
+      padding: 20px 0;
+      box-sizing: border-box;
+      box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+    }
+
+    main {
+      padding-top: 80px;
+      max-width: 900px;
+      margin: 60px auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c003e, #001f4d);
+      color: #eee;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav img {
+      width: 60px;
+      height: 60px;
+    }
+
+    nav a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: #0ff;
+      width: 0;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #00ffffcc;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 20px;
+      border-radius: 10px;
+      background-color: rgba(30, 20, 60, 0.6);
+      box-shadow: 0 0 15px rgb(0 255 255 / 0.3);
+      margin-bottom: 20px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff;
+      margin-bottom: 20px;
+    }
+
+    article {
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      color: #00ffff;
+      margin-bottom: 8px;
+    }
+
+    a.project-link {
+      color: #00ffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a.project-link:hover {
+      color: #33ffff;
+      text-decoration: underline;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #ccf9ff;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: transparent;
+      border: 2px solid #00ffff;
+      border-radius: 25px;
+      color: #00ffff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #00ffff;
+      color: #001f4d;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 10px;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav img {
+        width: 40px;
+        height: 40px;
+      }
+
+      nav a {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <img src="images/logo.svg" alt="Mockingbird" />
+      <a href="index.html">Anasayfa</a>
+      <a href="about.html">Hakkımda</a>
+      <a href="projects.html" class="active">Projelerim</a>
+      <a href="contact.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h1>Projelerim</h1>
+
+      <article>
+        <h3><a href="https://github.com/SureyyaDev/dotnet-framework-cinevo" target="_blank" rel="noopener noreferrer" class="project-link">Proje 1 - DotNet Framework Cinevo</a></h3>
+        <p>ASP.NET Framework ile geliştirdiğim film ve dizi platformu projesi. Proje kodları GitHub’da mevcuttur.</p>
+      </article>
+
+      <article>
+        <h3><a href="#" id="https://sureyyatas.netlify.app" target="_blank" rel="noopener noreferrer" class="project-link">Proje 2 - Portföy Web Sitesi</a></h3>
+        <p>Kişisel portföyüm. Netlify linki ile erişilebilir durumda.</p>
+      </article>
+
+      <a href="contact.html" class="btn">Projeler Hakkında İletişim</a>
+    </section>
+  </main>
+
+</body>
+
+</html>

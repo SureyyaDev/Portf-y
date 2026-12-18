@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hakkımda - Süreyya Taş</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(20, 10, 50, 0.85);
+      padding: 20px 0;
+      box-sizing: border-box;
+      box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+    }
+
+    main {
+      padding-top: 80px; 
+      max-width: 900px;
+      margin: 60px auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      text-align: center;
+      color: #eee;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c003e, #001f4d);
+      color: #eee;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav img {
+      width: 60px;
+      height: 60px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: #0ff;
+      width: 0;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #00ffffcc;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 30px 20px;
+      border-radius: 10px;
+      background-color: rgba(30, 20, 60, 0.6);
+      box-shadow: 0 0 15px rgb(0 255 255 / 0.3);
+      margin-bottom: 40px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff;
+      margin-bottom: 30px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #ccf9ff;
+      max-width: 700px;
+      margin: 0 auto 20px auto;
+      text-align: justify;
+      word-spacing: 1px;
+    }
+
+    .profile-pic-wrapper {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 40px auto;
+    }
+
+    .profile-pic-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px solid #00ffff;
+      transform: translate(-50%, -50%);
+      animation: pulse 2.5s infinite;
+      filter: drop-shadow(0 0 8px #00ffff);
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    .pulse-ring:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      animation-delay: 1.25s;
+      border-color: #33ffff;
+      opacity: 0.5;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0.7;
+      }
+
+      70% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .social-icons {
+      margin: 20px 0 40px 0;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .social-icons a {
+      color: #00ffff;
+      font-size: 1.8rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #33ffff;
+    }
+    #tech-skills {
+      margin-top: 40px;
+      background: rgba(30, 20, 60, 0.6);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #00ffff;
+      text-align: center;
+    }
+
+    #tech-skills h2 {
+      margin-bottom: 25px;
+      color: #00ffff;
+    }
+
+    .tech-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      font-size: 1.2rem;
+    }
+
+    .tech-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s ease;
+      cursor: default;
+    }
+
+    .tech-list li.csharp::before {
+      content: '•';
+      color: #00ffff;
+      margin-right: 6px;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .tech-list li i {
+      font-size: 1.5rem;
+    }
+
+    .tech-list li:hover {
+      color: #33ffff;
+    }
+
+    @media (max-width: 600px) {
+      .tech-list {
+        flex-direction: column;
+        font-size: 1.1rem;
+        gap: 15px;
+        text-align: left;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+
+      #languages {
+        margin-top: 40px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        color: #00ffff;
+        text-align: center;
+      }
+
+      #languages h2 {
+        margin-bottom: 25px;
+        color: #00ffff;
+      }
+
+      .language {
+        margin-bottom: 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .progress-bar {
+        width: 100%;
+        background-color: rgba(0, 255, 255, 0.15);
+        border-radius: 20px;
+        height: 18px;
+        margin-top: 6px;
+      }
+
+      .progress {
+        height: 100%;
+        background-color: #00ffff;
+        border-radius: 20px;
+        transition: width 0.6s ease;
+      }
+
+
+      .education-list {
+        list-style: none;
+        padding: 0;
+        margin: 40px auto 0 auto !important;
+        max-width: 700px;
+        display: flex !important;
+        justify-content: center !important;
+        gap: 60px !important;
+        flex-wrap: nowrap !important;
+      }
+
+      .education-list li {
+        background: rgba(0, 255, 255, 0.15);
+        padding: 25px 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px #00ffffcc;
+        width: 320px;
+        text-align: center !important;
+        transition: transform 0.3s;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+      }
+
+      .education-list li:hover {
+        transform: scale(1.07);
+        box-shadow: 0 0 35px #00ffff;
+      }
+
+      .education-list a {
+        color: #00ffff !important;
+        font-weight: 700;
+        text-decoration: none !important;
+        font-size: 1.3rem;
+        margin-top: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center !important;
+        width: 100%;
+        display: inline-block;
+      }
+
+      .education-list a:hover {
+        color: #33ffff;
+        text-decoration: underline;
+      }
+
+      .education-list img {
+        width: 120px !important;
+        height: 120px !important;
+        object-fit: contain !important;
+        margin-bottom: 18px !important;
+        display: block !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .education-list li:first-child img {
+        width: 160px !important;
+        height: 160px !important;
+      }
+
+      .education-list a small {
+        display: block;
+        margin-top: 6px;
+        font-size: 1rem;
+        color: #a0f0ff;
+        font-weight: 500;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 10px 25px;
+        background: transparent;
+        border: 2px solid #00ffff;
+        border-radius: 25px;
+        color: #00ffff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .btn:hover {
+        background: #00ffff;
+        color: #001f4d;
+        box-shadow: 0 0 10px #00ffff;
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding: 20px 10px;
+        }
+
+      .profile-pic-wrapper {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 30px;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      .education-list {
+        max-width: 280px;
+        gap: 25px;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        margin-top: 20px !important;
+      }
+
+      .education-list li {
+        width: 100%;
+        white-space: normal !important;
+      }
+
+      .education-list img {
+        width: 80px !important;
+        height: 80px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <img src="images/logo.svg" alt="Mockingbird" style="width:60px; height:60px;" />
+      <a href="index.html">Anasayfa</a>
+      <a href="about.html" class="active">Hakkımda</a>
+      <a href="projects.html">Projelerim</a>
+      <a href="contact.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Hakkımda</h1>
+
+      <div class="profile-pic-wrapper">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <img src="images/profil.png" alt="Süreyya Taş" />
+      </div>
+
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/süreyya-t-b847633a3" target="_blank" rel="noopener" title="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:sureyyatas.00@gmail.com" title="E-posta Gönder">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="tel:+905541883042" title="Telefonla Ara">
+          <i class="fas fa-phone"></i>
+        </a>
+      </div>
+
+      <p>Merhaba! Ben Süreyya Taş. Nişantaşı Üniversitesi Bilgisayar Programcılığı bölümünde 2. sınıf öğrencisiyim. Siber güvenlik alanında uzmanlaşmayı hedeflemekteyim.</p>
+      <p>Güncel teknolojileri takip ediyor, uzmanlaşmak istediğim alanlar dışındaki alanlarda da orta düzeyde projeler üretiyorum. Bunun yanı sıra çeşitli eğitimlerle donanımımı artırma sürecindeyim. Son dönemlerde devlet katkılı eğitimlere katılmaya özen gösteriyorum. Aşağıda aktif katılım sağladığım iki eğitimi sizlerle paylaştım. Eğitimlerle ilgili daha fazla bilgi almak için linklere tıklayarak resmi sayfalarını inceleyebilirsiniz.</p>
+
+      <section id="tech-skills">
+        <h2>Teknik Bilgiler</h2>
+        <ul class="tech-list">
+          <li><i class="fab fa-python"></i> Python</li>
+          <li class="csharp">C#</li>
+          <li><i class="fab fa-js"></i> JavaScript</li>
+          <li><i class="fab fa-html5"></i> HTML5</li>
+          <li><i class="fab fa-css3-alt"></i> CSS3</li>
+          <li><i class="fas fa-database"></i> SQL Server</li>
+          <li><i class="fab fa-git-alt"></i> Git</li>
+        </ul>
+      </section>
+
+      <section id="languages">
+        <h2>Yabancı Diller</h2>
+        <div class="language">
+          <label>Türkçe</label>
+          <div class="progress-bar"><div class="progress" style="width: 100%;"></div></div>
+        </div>
+        <div class="language">
+          <label>İngilizce</label>
+          <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+        </div>
+        <div class="language">
+          <label>İspanyolca</label>
+          <div class="progress-bar"><div class="progress" style="width: 50%;"></div></div>
+        </div>
+      </section>
+
+
+      <section id="education">
+        <h2>Katıldığım Eğitimler</h2>
+        <ul class="education-list">
+          <li>
+            <a href="https://42turkiye.com.tr" target="_blank" rel="noopener noreferrer" title="42 İstanbul Piscine">
+              <img src="images/42.png" alt="42 İstanbul Logo" />
+              42 İstanbul Piscine
+              <small>(2026)</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://sibervatan.org" target="_blank" rel="noopener noreferrer" title="Siber Vatan">
+              <img src="images/sv.png" alt="Siber Vatan Logo" />
+              Siber Vatan
+              <small>(2027)</small>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <a href="contact.html" class="btn">İletişime Geç</a>
+    </section>
+  </main>
+
+</body>
+
+</html>

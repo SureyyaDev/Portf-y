@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio - Süreyya Taş</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(20, 10, 50, 0.85);
+      padding: 20px 0;
+      box-sizing: border-box;
+      box-shadow: 0 2px 10px rgba(0, 255, 255, 0.3);
+    }
+
+    main {
+      padding-top: 80px;
+      max-width: 900px;
+      margin: 60px auto;
+      padding-left: 20px;
+      padding-right: 20px;
+      text-align: center;
+      color: rgb(224, 231, 230);
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2c003e, #001f4d);
+      color: #eee;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav img {
+      width: 60px;
+      height: 60px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: #0ff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: #0ff;
+      width: 0;
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #00ffffcc;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    h1 {
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+      font-size: 3rem;
+    }
+
+    .link-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .link-box {
+      flex: 1 1 250px;
+      background: rgba(0, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 30px;
+      color: #00ffff;
+      text-decoration: none;
+      box-shadow: 0 0 15px #00ffffcc;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .link-box:hover {
+      box-shadow: 0 0 25px #00ffffcc, 0 0 40px #00ffff;
+      transform: scale(1.05);
+    }
+
+    #intro {
+      margin-top: 40px;
+      color: rgb(224, 231, 230);
+      text-align: center;
+    }
+
+    #typed-text {
+      margin-top: 5px;
+      font-weight: 600;
+      font-size: 1.5rem;
+      min-height: 2rem;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 10px;
+      background-color: rgba(20, 10, 50, 0.85);
+      color: #00ffff;
+      font-size: 0.9rem;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0 -2px 10px rgba(0, 255, 255, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 10px;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav img {
+        width: 40px;
+        height: 40px;
+        margin-right: 5px;
+      }
+
+      nav a {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <img src="images/logo.svg" alt="Mockingbird" />
+      <a href="index.html" class="active">Anasayfa</a>
+      <a href="about.html">Hakkımda</a>
+      <a href="projects.html">Projelerim</a>
+      <a href="contact.html">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Merhaba, Ben Süreyya Taş</h1>
+    <section id="intro">
+      <p id="typed-text"></p>
+    </section>
+
+    <div class="link-boxes">
+      <a href="about.html" class="link-box">
+        <h2>Hakkımda</h2>
+        <p>Kendimi ve eğitimimi detaylı tanıtıyorum.</p>
+      </a>
+      <a href="projects.html" class="link-box">
+        <h2>Projelerim</h2>
+        <p>Yaptığım işler ve örnek projeler.</p>
+      </a>
+      <a href="contact.html" class="link-box">
+        <h2>İletişim</h2>
+        <p>Bana kolayca ulaşabileceğiniz form ve harita.</p>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const words = ["Yapay Zeka", "Siber Güvenlik", "Donanım"];
+    let i = 0;
+    let txt = '';
+    let isDeleting = false;
+    const speed = 150;
+    const typed = document.getElementById('typed-text');
+
+    function type() {
+      const word = words[i % words.length];
+      if (isDeleting) {
+        txt = word.substring(0, txt.length - 1);
+      } else {
+        txt = word.substring(0, txt.length + 1);
+      }
+      typed.textContent = txt;
+
+      if (!isDeleting && txt === word) {
+        setTimeout(() => isDeleting = true, 1000);
+      } else if (isDeleting && txt === '') {
+        isDeleting = false;
+        i++;
+      }
+      setTimeout(type, isDeleting ? speed / 1 : speed);
+    }
+    type();
+  </script>
+
+  <footer>
+    © 2026 Süreyya Taş | Tüm hakları saklıdır.
+  </footer>
+
+</body>
+
+</html>
